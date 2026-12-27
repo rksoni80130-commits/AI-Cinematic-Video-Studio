@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/"renders"; OUT.mkdir(exist_ok=True)
 app=FastAPI(title="Cinematic Studio API",version="0.1.0")
-app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173","http://127.0.0.1:5173"],allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
+app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173","http://127.0.0.1:5173"],allow_origin_regex=r"https://[a-zA-Z0-9-]+\.onrender\.com",allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 class Scene(BaseModel):
     heading:str=Field(min_length=1,max_length=90)
     narration:str=Field(default="",max_length=500)
