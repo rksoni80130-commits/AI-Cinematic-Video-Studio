@@ -16,7 +16,7 @@ app=FastAPI(title="Cinematic Studio API",version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173","http://127.0.0.1:5173"],
-    allow_origin_regex=r"https://([a-zA-Z0-9-]+\\.)?(onrender\\.com|hostingersite\\.com)",
+    allow_origin_regex=r"https://([a-zA-Z0-9-]+\.)?(onrender\.com|hostingersite\.com)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -64,7 +64,7 @@ def render(req:RenderRequest):
             p=subprocess.run(["ffmpeg","-y","-loop","1","-i",str(img),"-t",str(scene.seconds),"-vf","scale=1080:1920,format=yuv420p","-r","30","-c:v","libx264","-preset","ultrafast","-crf","24",str(clip)],capture_output=True,text=True)
             if p.returncode: raise RuntimeError(p.stderr[-1200:])
             clips.append(clip)
-        listing=jobdir/"concat.txt"; listing.write_text("".join(f"file '{c.as_posix()}'\\n" for c in clips),encoding="utf-8"); final=OUT/f"{job}.mp4"
+        listing=jobdir/"concat.txt"; listing.write_text("".join(f"file '{c.as_posix()}'\n" for c in clips),encoding="utf-8"); final=OUT/f"{job}.mp4"
         p=subprocess.run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(listing),"-c","copy","-movflags","+faststart",str(final)],capture_output=True,text=True)
         if p.returncode: raise RuntimeError(p.stderr[-1200:])
         return {"job_id":job,"download_url":f"/api/download/{job}","seconds":total,"resolution":"1080x1920","format":"mp4"}
