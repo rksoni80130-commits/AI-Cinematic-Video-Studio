@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Clapperboard, Film, Plus, Trash2, WandSparkles, Download, Play, Smartphone, Clock3, CheckCircle2, AlertCircle, LoaderCircle } from 'lucide-react';
 const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 const starter = [
